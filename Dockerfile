@@ -1,4 +1,4 @@
-ARG codename=focal
+ARG codename=jammy
 
 FROM ubuntu:$codename
 ENV LANG=C.UTF-8
@@ -57,7 +57,7 @@ RUN apt-get update -qq \
 
 RUN add-apt-repository -y ppa:deadsnakes/ppa
 
-ARG python_version
+ARG python_version=3.12
 
 # Install build dependencies for python libs commonly used by Odoo and OCA
 RUN apt-get update -qq \
@@ -94,7 +94,7 @@ RUN apt-get update -qq \
        '?and(?name(libatk-bridge.*) | ?name(libatk1.*) | ?name(libdrm2.*) | ?name(libxcomposite1.*) | ?name(libXdamage.*) | ?name(libxfixes3.*) | ?name(libXrandr.*) | ?name(libgbm.*) | ?name(libxkbcommon0.*) | ?name(libpango1.*) | ?name(libcairo2.*) | ?name(libasound2), ?not(?name(.*-dev)))'
 
 # Install chrome
-ARG chrome_milestone=126
+ARG chrome_milestone=139
 RUN curl -sSL $(curl -s https://googlechromelabs.github.io/chrome-for-testing/latest-versions-per-milestone-with-downloads.json | jq -r '.milestones."'$chrome_milestone'".downloads.chrome | .[] | select(.platform == "linux64") .url') -o /tmp/chrome.zip \
     && unzip /tmp/chrome.zip -d /opt \
     && ln -snf /opt/chrome-linux64/chrome /usr/bin/google-chrome \
@@ -117,7 +117,7 @@ RUN python$python_version -m venv /opt/odoo-venv \
     && /opt/odoo-venv/bin/pip list
 ENV PATH=/opt/odoo-venv/bin:$PATH
 
-ARG odoo_version
+ARG odoo_version=20.0
 
 # Install Odoo requirements (use ADD for correct layer caching).
 # We use requirements from OCB for easier maintenance of older versions.
