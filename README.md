@@ -1,3 +1,9 @@
+# Container image to run OCA CI tests (x86_64 fork)
+
+> Fork of [OCA/oca-ci](https://github.com/OCA/oca-ci) with per-version branches
+> (17.0, 18.0, 19.0, 20.0) that build and publish x86_64 images to ghcr,
+> plus `/tmp` lifecycle tests. Upstream README below.
+
 # Container image to run OCA CI tests
 
 ⚠️ These images are meant for running CI tests of the Odoo Community
